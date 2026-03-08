@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robin | Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --hero-beige: #FFEAF1;
+            --hero-mauve: #E8B4B8;
+            --pink-bg: #FBE5E5;
+            --pink-accent: #DFA5AF;
+            --pink-tag: #e8b4b8;
+            --pink-dark: #cc8792;
+            --pink-darker: #b46b76;
+            --btn-pink-start: #E8B4B8;
+            --btn-pink-end: #E8B4B8;
+            --btn-text: #fffdfd;
+            --btn-focus: rgba(212, 135, 147, 0.35);
+            --btn-border: rgba(180, 107, 118, 0.42);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        .serif { font-family: 'Playfair Display', serif; }
+        .accent-block { background-color: var(--pink-bg); }
+        .btn-pink {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            color: var(--btn-text);
+            background: linear-gradient(135deg, var(--btn-pink-start), var(--btn-pink-end));
+            border: none;
+            box-shadow: none;
+            transform: translateY(0) scale(1);
+            transition: transform 0.25s ease, filter 0.25s ease, background-position 0.35s ease;
+            background-size: 150% 150%;
+        }
+        .btn-pink::after {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            background: linear-gradient(110deg, transparent 32%, rgba(255, 255, 255, 0.28) 50%, transparent 68%);
+            transform: translateX(-140%);
+            transition: transform 0.6s ease;
+            pointer-events: none;
+            z-index: -1;
+        }
+        .btn-pink:hover {
+            transform: translateY(-2px) scale(1.01);
+            box-shadow: none;
+            filter: saturate(1.08);
+            background-position: 100% 50%;
+        }
+        .btn-pink:hover::after { transform: translateX(140%); }
+        .btn-pink:active {
+            transform: translateY(1px) scale(0.985);
+            box-shadow: none;
+            filter: saturate(0.96);
+        }
+        .btn-pink:focus-visible {
+            outline: none;
+            box-shadow: none;
+        }
+        .btn-pink:disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+            transform: none;
+            filter: grayscale(0.08);
+            box-shadow: none;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .btn-pink,
+            .btn-pink::after {
+                transition: none;
+            }
+        }
+        .border-pink { border-color: var(--pink-accent); }
+        .input-focus:focus {
+            border-color: var(--pink-accent);
+            outline: none;
+            box-shadow: 0 4px 12px rgba(228, 209, 211, 0.2);
+        }
+        .hero-bg {
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        .btn-hero-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: transparent;
+            border: 1px solid #4a4a4a;
+            color: #333;
+            font-size: 0.875rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            transition: background 0.2s, color 0.2s;
+        }
+        .btn-hero-outline:hover {
+            background: #333;
+            color: #fff;
+        }
+        .nav-link { transition: opacity 0.2s; }
+        .nav-link:hover { opacity: 0.7; }
+        .product-img-container { aspect-ratio: 10 / 8; }
+        .hero-text-col {
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+        @media (min-width: 640px) {
+            .hero-text-col {
+                padding-left: 1.5rem;
+                padding-right: 1.5rem;
+            }
+        }
+        @media (min-width: 768px) {
+            .hero-text-col {
+                padding-left: max(2.5rem, calc((100vw - 5rem - 72rem) / 2 + 2.5rem));
+                padding-right: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden">
+
+    <!-- 导航栏：固定顶部，Home / About / Contact -->
+    <nav class="fixed top-0 left-0 right-0 z-50 h-[56px] md:h-[60px] flex justify-between items-center px-4 md:px-10 py-2 bg-[#332F30]/90 backdrop-blur-xl border-b border-white/10">
+        <a href="#" class="text-lg md:text-xl font-semibold serif tracking-tight text-white">Melissa Peng.</a>
+        <div class="flex gap-5 md:gap-8 text-xs md:text-sm tracking-wide">
+            <a href="#" class="nav-link text-white py-2 -my-2 px-1">Home</a>
+            <a href="#about" class="nav-link text-white py-2 -my-2 px-1">Product</a>
+            <a href="#contact" class="nav-link text-white py-2 -my-2 px-1">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero 区：两栏布局，左文案右视觉 -->
+    <section class="relative min-h-[85vh] flex flex-col md:flex-row pt-[56px] md:pt-0">
+        <div class="flex-1 flex flex-col justify-center bg-[var(--hero-beige)] py-10 md:py-24 hero-text-col">
+            <span class="text-xs md:text-sm text-gray-500 tracking-wide mb-2">Welcome to Yan Lab</span>
+            <h1 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-800 serif tracking-tight mb-4 md:mb-6">巴黎合伙人</h1>
+            <p class="text-gray-600 max-w-md leading-relaxed mb-6 md:mb-8 text-sm md:text-base">YAN LAB 携手《巴黎合伙人》落地法国巴黎塞纳河畔，以快闪店为载体，让东方美学在全球视野中被重新发现、重新感知、重新定义</p>
+            <a href="#about" class="btn-hero-outline w-fit rounded-sm">
+                抢购好物
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </a>
+        </div>
+        <div class="flex-1 relative min-h-[40vh] sm:min-h-[50vh] md:min-h-[85vh] hero-bg bg-[var(--hero-mauve)]" id="hero-bg" role="img" aria-label="Hero visual"></div>
+    </section>
+
+    <!-- About Me：标题 + 三栏作品卡片 -->
+    <section id="about" class="bg-[#f5f5f5] py-12 md:py-24 px-4 sm:px-6 md:px-10">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 serif mb-2">Explore Products</h2>
+            <p class="text-gray-500 mb-8 md:mb-14 text-sm md:text-base">立刻抢购明星热销产品</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+                <a href="https://e.tb.cn/h.iYDBs4hEUi8aCiC?tk=rvY1UIikSfw" target="_blank" rel="noopener" class="group block text-center">
+                    <div class="product-img-container rounded-xl overflow-hidden mb-4">
+                        <img src="images/portfolio/ux.jpg" alt="彩棠" class="product-img w-full h-full object-contain object-center group-hover:scale-105 transition duration-500"
+                             onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&q=80&w=800';">
+                    </div>
+                    <p class="text-sm font-medium text-gray-800 mb-1">彩棠</p>
+                    <p class="text-xs text-gray-500 mb-4">TIMAGE修容盘三色哑光高光阴影膨胀面部提亮</p>
+                    <span class="inline-flex items-center justify-center px-6 py-2.5 rounded-full text-sm font-medium text-gray-800 bg-transparent border border-[#4a4a4a] mx-auto transition-colors duration-200 hover:bg-[#333] hover:text-white hover:border-[#333] min-h-[44px]">立刻抢购</span>
+                </a>
+                <a href="https://e.tb.cn/h.i0ug7TGhScs0wX1?tk=YQVkUIiQprk" target="_blank" rel="noopener" class="group block text-center">
+                    <div class="product-img-container rounded-xl overflow-hidden mb-4">
+                        <img src="images/portfolio/photos.jpg" alt="花西子" class="product-img w-full h-full object-contain object-center group-hover:scale-105 transition duration-500"
+                             onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&q=80&w=800';">
+                    </div>
+                    <p class="text-sm font-medium text-gray-800 mb-1">花西子</p>
+                    <p class="text-xs text-gray-500 mb-4">好气色散粉定妆粉持久不脱妆防晒蜜粉补妆</p>
+                    <span class="inline-flex items-center justify-center px-6 py-2.5 rounded-full text-sm font-medium text-gray-800 bg-transparent border border-[#4a4a4a] mx-auto transition-colors duration-200 hover:bg-[#333] hover:text-white hover:border-[#333] min-h-[44px]">立刻抢购</span>
+                </a>
+                <a href="https://e.tb.cn/h.iYDDGs5i9gHtSow?tk=9rdgUIiRZB7" target="_blank" rel="noopener" class="group block text-center">
+                    <div class="product-img-container rounded-xl overflow-hidden mb-4">
+                        <img src="images/portfolio/arts.jpg" alt="毛戈平" class="product-img w-full h-full object-contain object-center group-hover:scale-105 transition duration-500"
+                             onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&q=80&w=800';">
+                    </div>
+                    <p class="text-sm font-medium text-gray-800 mb-1">毛戈平</p>
+                    <p class="text-xs text-gray-500 mb-4">光感美肌无痕粉膏遮瑕粉底液持久不易脱妆</p>
+                    <span class="inline-flex items-center justify-center px-6 py-2.5 rounded-full text-sm font-medium text-gray-800 bg-transparent border border-[#4a4a4a] mx-auto transition-colors duration-200 hover:bg-[#333] hover:text-white hover:border-[#333] min-h-[44px]">立刻抢购</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instagram 区块 -->
+    <section class="py-12 md:py-20 text-center bg-[var(--hero-beige)]">
+        <div class="max-w-xl mx-auto px-4 sm:px-6">
+            <h2 class="text-2xl sm:text-3xl serif mb-4 md:mb-6 italic">Stay inspired.</h2>
+            <p class="text-gray-500 mb-6 md:mb-8 font-light tracking-wide text-sm md:text-base px-2">想了解更多的美妆好物，就在抖音上关注我们吧～</p>
+            <span class="inline-block px-8 py-3 md:px-12 md:py-4 bg-white rounded-full border-[0.5px] border-black transition-colors duration-200 hover:bg-black cursor-default group">
+                <span class="text-xs sm:text-sm font-medium tracking-widest uppercase text-black group-hover:text-white">FOLLOW @ 巴黎合伙人</span>
+            </span>
+        </div>
+    </section>
+
+    <!-- Contact 表单 -->
+    <section id="contact" class="w-[92%] sm:w-[85%] md:w-[40%] max-w-xl md:max-w-none mx-auto px-3 sm:px-4 pt-8 md:pt-12 pb-16 md:pb-20 bg-white mt-12 md:mt-20 rounded-2xl md:rounded-3xl overflow-hidden">
+        <div class="text-center mb-6 md:mb-8">
+            <h3 class="text-2xl sm:text-3xl serif mb-3 leading-tight">Leave a Message</h3>
+            <div class="h-px w-20 bg-pink-accent mx-auto"></div>
+        </div>
+
+        <form id="contact-form" action="https://formsubmit.co/ajax/bc92ebf5da09931b96bbccda5594b1d9" method="POST" class="space-y-5 md:space-y-6 w-full md:w-[90%] mx-auto px-4 sm:px-6">
+            <input type="text" name="_honey" style="display:none">
+            <input type="hidden" name="_subject" value="New message from robin website">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="group">
+                    <label class="block text-[10px] uppercase tracking-[0.2em] text-gray-600 mb-2">Name</label>
+                    <input type="text" name="name" required
+                           class="w-full border-b border-gray-200 py-3 bg-transparent input-focus transition-all">
+                </div>
+                <div class="group">
+                    <label class="block text-[10px] uppercase tracking-[0.2em] text-gray-600 mb-2">Email</label>
+                    <input type="email" name="email" required
+                           class="w-full border-b border-gray-200 py-3 bg-transparent input-focus transition-all">
+                </div>
+            </div>
+            <div class="group">
+                <label class="block text-[10px] uppercase tracking-[0.2em] text-gray-600 mb-2">Phone</label>
+                <input type="tel" name="phone"
+                       class="w-full border-b border-gray-200 py-3 bg-transparent input-focus transition-all">
+            </div>
+            <div class="group">
+                <label class="block text-[10px] uppercase tracking-[0.2em] text-gray-600 mb-2">Message</label>
+                <textarea name="message" rows="4" required
+                          class="w-full border border-gray-100 rounded-lg p-4 bg-gray-50/50 input-focus transition-all"></textarea>
+            </div>
+            <div class="text-center pt-4">
+                <button type="submit"
+                        class="w-full md:w-64 py-4 md:py-5 btn-pink font-semibold tracking-[0.2em] md:tracking-[0.3em] uppercase text-xs rounded-full min-h-[48px]">
+                    Send Now
+                </button>
+                <p id="form-status" class="mt-4 text-sm text-gray-500" aria-live="polite"></p>
+            </div>
+        </form>
+    </section>
+
+    <footer class="py-12 mt-12 border-t border-gray-100 text-center bg-white">
+        <p class="text-[10px] tracking-[0.4em] text-gray-600 italic">© 2026 Designed by MelissaPeng</p>
+    </footer>
+
+    <script>
+        (function () {
+            var heroBg = document.getElementById("hero-bg");
+            if (heroBg) {
+                var img = new Image();
+                img.onload = function () {
+                    heroBg.style.backgroundImage = "url(images/hero/hero-bg.jpg)";
+                };
+                img.onerror = function () {
+                    heroBg.style.backgroundImage = "url(https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&q=80&w=1920)";
+                };
+                img.src = "images/hero/hero-bg.jpg";
+            }
+        })();
+        (function () {
+            function easeOutBack(t) {
+                var c1 = 1.70158, c3 = c1 + 1;
+                return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+            }
+            document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+                var id = a.getAttribute("href");
+                if (id === "#" || !id) return;
+                var target = document.querySelector(id);
+                if (!target) return;
+                a.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    var start = window.pageYOffset;
+                    var end = target.getBoundingClientRect().top + start;
+                    var dist = end - start;
+                    var duration = 700;
+                    var startTime = null;
+                    function step(now) {
+                        if (startTime == null) startTime = now;
+                        var elapsed = now - startTime;
+                        var t = Math.min(elapsed / duration, 1);
+                        var eased = easeOutBack(t);
+                        window.scrollTo(0, start + dist * eased);
+                        if (t < 1) requestAnimationFrame(step);
+                    }
+                    requestAnimationFrame(step);
+                });
+            });
+        })();
+        (function () {
+            var form = document.getElementById("contact-form");
+            var statusEl = document.getElementById("form-status");
+            if (!form || !statusEl) return;
+            function setStatus(message, isError) {
+                statusEl.textContent = message;
+                statusEl.classList.toggle("text-red-600", Boolean(isError));
+                statusEl.classList.toggle("text-gray-500", !isError);
+            }
+            form.addEventListener("submit", async function (e) {
+                e.preventDefault();
+                if (window.location.protocol === "file:") {
+                    setStatus("请通过 Web 服务器访问页面（如 http://127.0.0.1:5500），不要直接双击 HTML 文件。", true);
+                    return;
+                }
+                var btn = form.querySelector("button[type='submit']");
+                var originalText = btn ? btn.textContent : "";
+                if (btn) { btn.disabled = true; btn.textContent = "Sending..."; }
+                setStatus("正在发送，请稍候...", false);
+                try {
+                    var response = await fetch(form.action, {
+                        method: "POST",
+                        body: new FormData(form),
+                        headers: { "Accept": "application/json" }
+                    });
+                    var result = await response.json().catch(function () { return {}; });
+                    if (response.ok) {
+                        form.reset();
+                        setStatus("发送成功，作者将收到你的邮件。", false);
+                        return;
+                    }
+                    var message = typeof result.message === "string" ? result.message : "";
+                    if (/activate/i.test(message)) {
+                        setStatus("收件邮箱尚未激活 FormSubmit。请登录收件邮箱，点击激活链接后再试。", true);
+                        return;
+                    }
+                    setStatus(message ? ("发送失败：" + message) : "发送失败，请稍后重试。", true);
+                } catch (err) {
+                    setStatus("网络异常，发送失败。请确认通过 http://localhost 方式打开页面。", true);
+                } finally {
+                    if (btn) { btn.disabled = false; btn.textContent = originalText; }
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
